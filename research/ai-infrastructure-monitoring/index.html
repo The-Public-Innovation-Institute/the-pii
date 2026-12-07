@@ -1734,14 +1734,15 @@ function CounterweightMesh(){
   );
 }
 
-function CounterweightHero({title,subtitle,eyebrow,onEyebrow}){
+function CounterweightHero({title,subtitle,eyebrow,onEyebrow,cta}){
   return h("div",{className:"cw-hero",style:{position:"relative",overflow:"hidden",background:INK,minHeight:"min(78vh,640px)",height:"min(78vh,640px)",borderBottom:`1px solid ${RULE}`}},
     h(CounterweightField),
     h("div",{style:{position:"absolute",inset:0,background:"linear-gradient(90deg,rgba(14,14,12,0.78) 0%,rgba(14,14,12,0.35) 50%,rgba(14,14,12,0) 80%)",pointerEvents:"none"}}),
     h("div",{style:{position:"absolute",inset:0,display:"flex",flexDirection:"column",justifyContent:"center",padding:"0 2.5rem 4rem",zIndex:1}},
       eyebrow&&h("a",{href:"/counterweight",onClick:e=>{if(onEyebrow){e.preventDefault();onEyebrow();}},style:{fontSize:11,letterSpacing:"0.12em",textTransform:"uppercase",color:ACCENT,fontWeight:500,textDecoration:"none",marginBottom:"1.2rem"}},eyebrow),
       h("h1",{style:{fontFamily:SERIF,fontSize:"clamp(3rem,9vw,7.5rem)",fontWeight:900,lineHeight:0.95,letterSpacing:"-0.02em",color:"#fff",marginBottom:"1.4rem"}},title||"Counterweight"),
-      h("div",{style:{fontSize:"clamp(11px,1.1vw,13px)",letterSpacing:"0.12em",textTransform:"uppercase",color:"rgba(255,255,255,0.72)",fontWeight:500,lineHeight:1.8,maxWidth:640}},subtitle||"A Public Innovation Institute initiative on AI, power and the public institutions that check it")
+      h("div",{style:{fontSize:"clamp(11px,1.1vw,13px)",letterSpacing:"0.12em",textTransform:"uppercase",color:"rgba(255,255,255,0.72)",fontWeight:500,lineHeight:1.8,maxWidth:640}},subtitle||"A Public Innovation Institute initiative on AI, power and the public institutions that check it"),
+      cta&&h("div",{style:{marginTop:"2rem"}},h("button",{onClick:cta.onClick,style:btn({background:ACCENT})},cta.label))
     )
   );
 }
@@ -1824,6 +1825,7 @@ function CwArtBiosecurity(){
 // KEEP IN SYNC with CW_DEFAULTS in cms.html.
 const CW_DEFAULTS={
   signupsOpen:true,
+  joinOpen:true,
   main:{
     heroSubtitle:"A Public Innovation Institute initiative on AI, power and the public institutions that check it",
     whyHeading:"The checks on concentrated power are spread across thousands of local institutions. As AI enters government, they need to hold.",
@@ -1886,6 +1888,51 @@ const CW_DEFAULTS={
     involvedBody:"We are looking for people in government, public health and biosecurity who want to take part, whether as players, as expert voices within the scenarios, or in the conversations and events around them. Tell us a little about yourself and we’ll be in touch as plans firm up.",
     closedNote:"Sign-ups are closed for now. If you’d like to be involved, get in touch and we’ll let you know when they reopen.",
     thankYou:"Thank you for signing up. We’ll be in touch as plans for the simulations take shape."
+  },
+  // Join page (/counterweight/join) — reached by direct link only, not in the menu.
+  join:{
+    heroTitle:"Join Counterweight",
+    heroSubtitle:"Riskgaming simulations that test whether state and local policies would hold against AI-enabled catastrophic risk",
+    label:"The work",
+    heading:"Safeguarding States and Municipalities Against AI-Enabled Severe and Catastrophic Risks",
+    paras:[
+      "Most of the planning for risks posed by Frontier AI is happening at the national level and inside the companies building the technologies. Yet at the emergence of most threats or as crises unfold, it is state and municipal governments who are tasked with formulating immediate responses. Many of the policies these leaders rely on were written well before AI’s capabilities could amplify threats to the level of catastrophe, whether by providing sufficient uplift or accelerating the spread of a biological agent, disrupting critical digital infrastructure, or overwhelming public communication. Very few jurisdictions have had the chance to assess whether those policies would actually protect residents if such events unfolded, or where they would fail.",
+      "A riskgaming simulation is one of the few ways to answer those questions before they are answered for us. Reviewing written policies might tell us what currently exists, but a simulation can reveal what would happen when officials have to act under time pressure, with incomplete and asymmetric information, and competing demands, as a crisis escalates. This approach reveals the gaps that simply reviewing a document might miss, such as unclear lines of authority and dependencies on unreliable systems or partners.",
+      "The findings from these simulations will be translated into practical briefs and playbooks that state and local governments can use to strengthen their policies and response plans. Each simulation will be designed to build on the last, so that over time, this work becomes a practical evidence base for how communities of varying sizes and resources can protect residents from AI-enabled risks."
+    ],
+    focusBox:"Whether the policies state and local leaders rely on would protect residents if an AI-enabled crisis unfolded, and where they would fail.",
+    focusBoxNote:"Our scenarios are built around policy, coordination and response decisions. We do not develop or publish technical information that could help someone cause harm.",
+    stepsLabel:"How each simulation works",
+    stepsIntro:"Every simulation follows the same arc, and each one is designed to build on what the last one taught us.",
+    steps:[
+      {title:"Start from the policies on the books",body:"We review the plans, authorities and agreements a jurisdiction already has, and build a scenario that puts them under realistic strain."},
+      {title:"Play it out under pressure",body:"Officials and experts work through an escalating crisis with limited time, incomplete and asymmetric information, and competing demands, the conditions a written plan rarely anticipates."},
+      {title:"Find the gaps a document review would miss",body:"Unclear lines of authority, dependence on unreliable systems or partners, and decisions no one is clearly empowered to make."},
+      {title:"Turn findings into briefs and playbooks",body:"What each simulation reveals becomes practical material that state and local governments can use to strengthen their policies and response plans."},
+      {title:"Carry the lessons forward",body:"The next simulation builds on the last, so that over time the work becomes an evidence base for how communities of different sizes and resources can protect their residents."}
+    ],
+    stepsOutro:"Our first simulation is being produced with Radius at MIT.",
+    rolesLabel:"Roles",
+    rolesHeading:"Where you can contribute.",
+    rolesIntro:"Choose as many as interest you when you sign up. We’ll match people to roles as the team for each simulation comes together.",
+    roles:[
+      {title:"Leadership committee",body:"Help set the direction of the simulation series: which jurisdictions and risks to take on, which partners to bring in, and how findings reach the officials who need them."},
+      {title:"Scenario design and research",body:"Research a jurisdiction’s existing policies, map its lines of authority and dependencies, and help build scenarios that put them to a realistic test."},
+      {title:"Briefs and playbooks",body:"Turn what each simulation reveals into briefs and playbooks that state and local governments can put to use."},
+      {title:"Production and operations",body:"Plan and run the day itself: logistics, participant coordination, facilitation support and documentation."},
+      {title:"Expert contributor",body:"Bring knowledge of biosecurity, cybersecurity, emergency management, public communication, law or AI to scenario design or into the room."},
+      {title:"Simulation participant",body:"For people in government, public health, emergency management and related fields who would take a seat at the table as a crisis unfolds."},
+      {title:"Volunteer",body:"Help wherever it’s needed most, from outreach and note-taking to event support. A good place to start if you’re new to this field."}
+    ],
+    involvedLabel:"Sign up",
+    involvedHeading:"Tell us how you’d like to be involved.",
+    involvedBody:"It takes a few minutes. We read every sign-up and will follow up as roles are filled and plans for each simulation take shape.",
+    stages:["Student","Researcher or faculty","Government official or staff","Working professional","Other"],
+    areas:["Biosecurity and public health","Cybersecurity and critical infrastructure","Public communication and information integrity","Emergency management","Law and policy","AI and machine learning","Economics and data analysis","Game design and facilitation","Writing and communications","Event production"],
+    referrals:["Radius at MIT","MIT Sloan","The Public Innovation Institute","A friend or colleague","Social media","Other"],
+    consentText:"I agree that The Public Innovation Institute may store these details and contact me about Counterweight.",
+    closedNote:"Sign-ups are closed for now. If you’d like to be involved, get in touch and we’ll let you know when they reopen.",
+    thankYou:"Thank you for signing up. We’ll be in touch as roles are filled and plans for the simulations take shape."
   }
 };
 // Field-by-field merge so a partly filled CMS entry never blanks the page.
@@ -2116,6 +2163,144 @@ function CounterweightBiosecurityPage({data,setPage}){
           h("button",{onClick:()=>setPage("counterweight"),style:btnGhost()},"About Counterweight")
         ),
         h(CwSignupForm,{cw,data,setPage})
+      )
+    )
+  );
+}
+
+// ── Counterweight · Join (/counterweight/join) ───────────────────────────────
+// Reached by direct link only (not in the menu, noindex). Sign-ups go to
+// pii_counterweight_signups (track "join") through the public
+// pii_cw_submit_join RPC (validated server-side, insert-only) and are read in
+// the CMS's Counterweight tab. Roles, areas, stages and referral options are
+// edited in the CMS (Counterweight → Join page).
+function CwJoinForm({cw,data,setPage}){
+  const j=cw.join;
+  const blank={name:"",email:"",affiliations:"",position:"",stage:"",roles:[],areas:[],referral:"",linkedin:"",note:"",consent:false,website:""};
+  const [form,setForm]=useState(blank);
+  const [sent,setSent]=useState(false);
+  const [sending,setSending]=useState(false);
+  const [error,setError]=useState("");
+  const set=(k,v)=>setForm(f=>({...f,[k]:v}));
+  const toggle=(k,v)=>setForm(f=>({...f,[k]:f[k].includes(v)?f[k].filter(x=>x!==v):[...f[k],v]}));
+  const label={display:"block",fontSize:11,fontWeight:500,letterSpacing:"0.06em",textTransform:"uppercase",color:"#3a3a36",marginBottom:"0.5rem"};
+  const hint={fontSize:12,color:"#7a7a72",lineHeight:1.6,margin:"-0.2rem 0 0.6rem"};
+  const input={width:"100%",padding:"10px 12px",border:`1px solid ${RULE}`,background:"#fff",fontFamily:SANS,fontSize:14,color:INK,outline:"none",boxSizing:"border-box"};
+  const field=(key,text,props={},note)=>h("div",{style:{marginBottom:"1.2rem"}},
+    h("label",{htmlFor:"cwj-"+key,style:label},text),
+    note&&h("div",{style:hint},note),
+    h("input",{id:"cwj-"+key,value:form[key],onChange:e=>set(key,e.target.value),style:input,...props})
+  );
+  const select=(key,text,options,placeholder)=>h("div",{style:{marginBottom:"1.2rem"}},
+    h("label",{htmlFor:"cwj-"+key,style:label},text),
+    h("select",{id:"cwj-"+key,value:form[key],onChange:e=>set(key,e.target.value),style:input},
+      h("option",{value:""},placeholder),
+      options.map(o=>h("option",{key:o,value:o},o))
+    )
+  );
+  const checks=(key,legend,options,note)=>h("fieldset",{style:{border:"none",padding:0,margin:"0 0 1.4rem"}},
+    h("legend",{style:{...label,padding:0}},legend),
+    note&&h("div",{style:hint},note),
+    h("div",{className:"pii-g2",style:{gap:"0.55rem 1.2rem"}},
+      options.map(o=>h("label",{key:o,style:{display:"flex",alignItems:"flex-start",gap:8,fontSize:14,color:INK,cursor:"pointer",lineHeight:1.4}},
+        h("input",{type:"checkbox",checked:form[key].includes(o),onChange:()=>toggle(key,o),style:{accentColor:ACCENT,width:16,height:16,marginTop:2,flexShrink:0}}),o
+      ))
+    )
+  );
+  const contactEmail=(data.site||{}).email||"info@thepii.org";
+  const roleTitles=j.roles.map(r=>r.title).filter(Boolean);
+  function submit(e){
+    e&&e.preventDefault();
+    if(form.website){setSent(true);return;} // honeypot
+    if(!form.name.trim()||!form.email.trim()||!form.affiliations.trim()||!form.position.trim()||!form.stage){
+      setError("Please add your name, email, affiliation, current position and which best describes you.");return;
+    }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())){setError("Please check your email address.");return;}
+    if(!form.roles.length){setError("Please choose at least one role you’re interested in.");return;}
+    if(form.linkedin.trim()&&!/^(https?:\/\/)?([a-z0-9-]+\.)*linkedin\.com\//i.test(form.linkedin.trim())){setError("Please check your LinkedIn URL, or leave it blank.");return;}
+    if(!form.consent){setError("Please confirm we can store your details and contact you.");return;}
+    setError("");setSending(true);
+    sbClient.rpc("pii_cw_submit_join",{
+      p_name:form.name,p_email:form.email,p_affiliations:form.affiliations,p_position:form.position,p_stage:form.stage,
+      p_roles:form.roles,p_areas:form.areas,p_referral:form.referral,p_linkedin:form.linkedin,p_note:form.note,p_consent:form.consent
+    }).then(res=>{
+      setSending(false);
+      if(res.error){setError("Something went wrong saving your sign-up. Please email us at "+contactEmail+".");return;}
+      setSent(true);
+    }).catch(()=>{setSending(false);setError("Something went wrong saving your sign-up. Please email us at "+contactEmail+".");});
+  }
+  if(sent) return h("div",{role:"status",style:{padding:"2.5rem",background:WARM,border:`1px solid ${RULE}`}},
+    h("div",{style:{fontFamily:SERIF,fontSize:"1.6rem",fontWeight:700,color:INK,marginBottom:"0.8rem"}},"You’re signed up."),
+    h("div",{style:{fontSize:14,color:"#3a3a36",lineHeight:1.8,marginBottom:"1.5rem"}},j.thankYou),
+    h("button",{onClick:()=>setPage("counterweight"),style:btnGhost()},"About Counterweight")
+  );
+  if(!cw.joinOpen) return h("div",null,
+    h("p",{style:{...cwP,marginBottom:"1.5rem"}},j.closedNote),
+    h("button",{onClick:()=>setPage("contact"),style:btn()},"Get in touch")
+  );
+  return h("form",{onSubmit:submit,noValidate:true},
+    error&&h("div",{role:"alert",style:{padding:"0.9rem 1.1rem",marginBottom:"1.2rem",background:"#fdf1ee",border:"1px solid #e8b8a8",color:"#8a3620",fontSize:13,lineHeight:1.6}},error),
+    h("div",{className:"pii-g2",style:{gap:"0 1.2rem"}},
+      field("name","Full name *",{autoComplete:"name"}),
+      field("email","Email *",{type:"email",autoComplete:"email"})
+    ),
+    field("affiliations","Affiliation *",{placeholder:"e.g. MIT Sloan; Harvard Kennedy School; City of Boston"},"Schools, universities or organizations. List more than one if it applies."),
+    h("div",{className:"pii-g2",style:{gap:"0 1.2rem"}},
+      field("position","Current position *",{autoComplete:"organization-title",placeholder:"e.g. MBA candidate, policy analyst"}),
+      select("stage","Which best describes you? *",j.stages,"Select one")
+    ),
+    checks("roles","Roles you’re interested in *",roleTitles,"Choose as many as you like. Each role is described above."),
+    checks("areas","Areas of expertise or interest",j.areas),
+    h("div",{className:"pii-g2",style:{gap:"0 1.2rem"}},
+      select("referral","How did you hear about Counterweight?",j.referrals,"Select one (optional)"),
+      field("linkedin","LinkedIn profile",{type:"url",placeholder:"linkedin.com/in/…"})
+    ),
+    h("div",{style:{marginBottom:"1.2rem"}},
+      h("label",{htmlFor:"cwj-note",style:label},"Anything you’d like us to know"),
+      h("textarea",{id:"cwj-note",value:form.note,onChange:e=>set("note",e.target.value),rows:4,placeholder:"Relevant experience, availability, or what draws you to this work",style:{...input,resize:"vertical"}})
+    ),
+    h("label",{style:{display:"flex",alignItems:"flex-start",gap:10,fontSize:13,color:"#3a3a36",lineHeight:1.6,marginBottom:"1.5rem",cursor:"pointer"}},
+      h("input",{type:"checkbox",checked:form.consent,onChange:e=>set("consent",e.target.checked),style:{accentColor:ACCENT,width:16,height:16,marginTop:3,flexShrink:0}}),
+      j.consentText
+    ),
+    h("input",{type:"text",tabIndex:-1,autoComplete:"off",value:form.website,onChange:e=>set("website",e.target.value),style:{position:"absolute",left:"-9999px",width:1,height:1,opacity:0},"aria-hidden":"true"}),
+    h("button",{type:"submit",disabled:sending,style:btn({opacity:sending?0.6:1,cursor:sending?"default":"pointer"})},sending?"Sending…":"Sign up →")
+  );
+}
+
+function CounterweightJoinPage({data,setPage}){
+  const cw=cwContent(data),j=cw.join;
+  const toForm=()=>{const el=document.getElementById("sign-up");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});};
+  return h("div",{style:{fontFamily:SANS}},
+    h(CounterweightHero,{title:j.heroTitle,subtitle:j.heroSubtitle,eyebrow:"← Counterweight",onEyebrow:()=>setPage("counterweight"),cta:{label:"Sign up →",onClick:toForm}}),
+    h(CwWhy,{label:j.label,heading:j.heading,paras:j.paras,box:j.focusBox,boxNote:j.focusBoxNote}),
+    h(CwNumberedList,{label:j.stepsLabel,intro:j.stepsIntro,items:j.steps,outro:j.stepsOutro}),
+
+    // Roles
+    h("section",{style:{padding:"4.5rem 2.5rem",background:WARM,borderBottom:`1px solid ${RULE}`}},
+      h("div",{style:{...tag,marginBottom:"1rem"}},j.rolesLabel),
+      h("h2",{style:{...cwH2,maxWidth:720}},j.rolesHeading),
+      h("p",{style:{...cwP,maxWidth:680,marginBottom:"2.5rem"}},j.rolesIntro),
+      h("div",{className:"pii-g3",style:{gap:"2rem 1.75rem"}},
+        j.roles.map((r,i)=>h("div",{key:i,style:{borderTop:`2px solid ${INK}`,paddingTop:"1.1rem"}},
+          h("div",{style:{fontFamily:MONO,fontSize:11,color:ACCENT,marginBottom:"0.6rem"}},String(i+1).padStart(2,"0")),
+          h("div",{style:{fontFamily:SERIF,fontSize:"1.25rem",fontWeight:700,color:INK,marginBottom:"0.6rem",lineHeight:1.3}},r.title),
+          h("div",{style:{fontSize:13.5,color:"#3a3a36",lineHeight:1.75}},r.body)
+        ))
+      ),
+      h("button",{onClick:toForm,style:btn({marginTop:"2.5rem"})},"Sign up →")
+    ),
+
+    // Sign up
+    h("section",{id:"sign-up",style:{padding:"4.5rem 2.5rem",borderBottom:`1px solid ${RULE}`,scrollMarginTop:80}},
+      h("div",{className:"pii-g12",style:{gap:"3rem",alignItems:"start"}},
+        h("div",null,
+          h("div",{style:{...tag,marginBottom:"1rem"}},j.involvedLabel),
+          h("h2",{style:cwH2},j.involvedHeading),
+          h("p",{style:{...cwP,marginBottom:"1.5rem"}},j.involvedBody),
+          h("button",{onClick:()=>setPage("counterweight"),style:btnGhost()},"About Counterweight")
+        ),
+        h(CwJoinForm,{cw,data,setPage})
       )
     )
   );
@@ -2619,6 +2804,8 @@ function App(){
       title="City as Innovation Lab — The Public Innovation Institute";desc="Transforming cities into real-world testbeds for public-interest innovation.";url="https://www.thepii.org/cail";
     } else if(root==="hyperion"){
       title="Hyperion — The Public Innovation Institute";desc="PII's flagship urban resilience initiative.";url="https://www.thepii.org/hyperion";
+    } else if(root==="counterweight"&&sub==="join"){
+      title="Join Counterweight — The Public Innovation Institute";desc="Sign up to help run riskgaming simulations that test whether state and local policies would protect residents against AI-enabled severe and catastrophic risks.";url="https://www.thepii.org/counterweight/join";
     } else if(root==="counterweight"&&sub==="biosecurity"){
       title="Biosecurity · Counterweight — The Public Innovation Institute";desc="Counterweight’s biosecurity work prepares state and local governments, especially in resource-constrained jurisdictions, for biological risk as AI changes the life sciences, through simulations with officials, expert interviews and practical playbooks.";url="https://www.thepii.org/counterweight/biosecurity";
     } else if(root==="counterweight"){
@@ -2647,6 +2834,8 @@ function App(){
     setMeta('meta[property="og:url"]',url);
     setMeta('meta[property="twitter:title"]',title);
     setMeta('meta[property="twitter:description"]',desc);
+    // The join page is shared by direct link only, so keep it out of search results.
+    setMeta('meta[name="robots"]',(root==="counterweight"&&sub==="join")?"noindex, follow":"index, follow");
     const canon=document.querySelector('link[rel="canonical"]');
     if(canon)canon.setAttribute("href",url);
 
@@ -2683,7 +2872,8 @@ function App(){
     rootPage==="hyperion"&&h(HyperionPage,{data}),
     rootPage==="counterweight"&&!subId&&h(CounterweightPage,{data,setPage:go}),
     rootPage==="counterweight"&&subId==="biosecurity"&&h(CounterweightBiosecurityPage,{data,setPage:go}),
-    rootPage==="counterweight"&&subId&&subId!=="biosecurity"&&h(CounterweightPage,{data,setPage:go}),
+    rootPage==="counterweight"&&subId==="join"&&h(CounterweightJoinPage,{data,setPage:go}),
+    rootPage==="counterweight"&&subId&&subId!=="biosecurity"&&subId!=="join"&&h(CounterweightPage,{data,setPage:go}),
     rootPage==="cail"&&!subId&&h(CAILPage,{data,setPage:go}),
     rootPage==="cail"&&subId&&h(CAILPostPage,{post:cailPost,setPage:go}),
     rootPage==="conference"&&h(ConferencePage,{data}),
