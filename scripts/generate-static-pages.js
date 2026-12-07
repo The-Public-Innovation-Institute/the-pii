@@ -232,7 +232,7 @@ async function main() {
       path: "counterweight/join",
       title: "Join Counterweight — The Public Innovation Institute",
       description:
-        "Sign up to help run riskgaming simulations that test whether state and local policies would protect residents against AI-enabled severe and catastrophic risks.",
+        "Sign up to help pressure test whether state and local policies would protect residents against AI-enabled severe and catastrophic risks.",
       robots: "noindex, follow",
     },
     {
