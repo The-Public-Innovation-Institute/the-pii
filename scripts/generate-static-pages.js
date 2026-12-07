@@ -79,14 +79,14 @@ function escapeHtml(str) {
 const HEAD_BLOCK_RE =
   /<title>[\s\S]*?<meta name="twitter:image"[^>]*>/;
 
-function buildHeadBlock({ title, description, url, image }) {
+function buildHeadBlock({ title, description, url, image, robots }) {
   const t = escapeHtml(title);
   const d = escapeHtml(description);
   const u = escapeHtml(url);
   const img = escapeHtml(image || DEFAULT_OG_IMAGE);
   return `<title>${t}</title>
 <meta name="description" content="${d}">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="${escapeHtml(robots || "index, follow")}">
 <link rel="canonical" href="${u}">
 
 <!-- Open Graph -->
@@ -228,6 +228,14 @@ async function main() {
         "Counterweight’s biosecurity work prepares state and local governments, especially in resource-constrained jurisdictions, for biological risk as AI changes the life sciences, through simulations with officials, expert interviews and practical playbooks.",
     },
     {
+      // Shared by direct link only: not in the menu, the sitemap or search.
+      path: "counterweight/join",
+      title: "Join Counterweight — The Public Innovation Institute",
+      description:
+        "Sign up to help run riskgaming simulations that test whether state and local policies would protect residents against AI-enabled severe and catastrophic risks.",
+      robots: "noindex, follow",
+    },
+    {
       path: "conference",
       title: "Change.Enabled — The Public Innovation Institute",
       description:
@@ -263,6 +271,7 @@ async function main() {
     writeStaticPage(template, `/${page.path}`, {
       title: page.title,
       description: page.description,
+      robots: page.robots,
       image: DEFAULT_OG_IMAGE,
       url: `${SITE_URL}/${page.path}`,
     });
