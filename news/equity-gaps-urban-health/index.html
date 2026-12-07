@@ -1912,6 +1912,12 @@ const CW_DEFAULTS={
       {title:"Carry the lessons forward",body:"Over time, the work will become an evidence base for how communities of different sizes and resources can protect their residents."}
     ],
     stepsOutro:"",
+    showPartners:true,
+    partnersLabel:"Collaborators",
+    partnersIntro:"",
+    partners:[
+      {name:"Radius at MIT",url:"https://radius.mit.edu",logo:"/assets/counterweight/radius-logo.png"}
+    ],
     rolesLabel:"Roles",
     rolesHeading:"Where you can contribute.",
     rolesIntro:"Choose as many as interest you when you sign up. We’ll match people to roles as the team for each engagement comes together.",
@@ -2275,6 +2281,22 @@ function CounterweightJoinPage({data,setPage}){
     h(CounterweightHero,{title:j.heroTitle,subtitle:j.heroSubtitle,eyebrow:"← Counterweight",onEyebrow:()=>setPage("counterweight"),cta:{label:"Sign up →",onClick:toForm}}),
     h(CwWhy,{label:j.label,heading:j.heading,paras:j.paras,box:j.focusBox,boxNote:j.focusBoxNote}),
     h(CwNumberedList,{label:j.stepsLabel,intro:j.stepsIntro,items:j.steps,outro:j.stepsOutro}),
+
+    // Collaborators
+    j.showPartners&&j.partners.some(p=>p.logo||p.name)&&h("section",{style:{padding:"3.5rem 2.5rem",borderBottom:`1px solid ${RULE}`}},
+      h("div",{style:{...tag,marginBottom:"1rem"}},j.partnersLabel),
+      j.partnersIntro&&h("p",{style:{...cwP,maxWidth:680,marginBottom:"1.75rem"}},j.partnersIntro),
+      h("div",{style:{display:"flex",flexWrap:"wrap",alignItems:"center",gap:"2rem 3.5rem",marginTop:j.partnersIntro?0:"1.25rem"}},
+        j.partners.filter(p=>p.logo||p.name).map((p,i)=>{
+          const inner=p.logo
+            ?h("img",{src:p.logo,alt:p.name||"Collaborator logo",loading:"lazy",style:{display:"block",height:"clamp(84px,10vw,128px)",width:"auto",maxWidth:"100%",objectFit:"contain"}})
+            :h("span",{style:{fontFamily:SERIF,fontSize:"1.3rem",fontWeight:700,color:INK}},p.name);
+          return p.url
+            ?h("a",{key:i,href:p.url,target:"_blank",rel:"noopener noreferrer","aria-label":p.name||undefined,style:{display:"block",maxWidth:"100%"}},inner)
+            :h("div",{key:i,style:{maxWidth:"100%"}},inner);
+        })
+      )
+    ),
 
     // Roles
     h("section",{style:{padding:"4.5rem 2.5rem",background:WARM,borderBottom:`1px solid ${RULE}`}},
