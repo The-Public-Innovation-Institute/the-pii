@@ -2280,8 +2280,6 @@ function CounterweightJoinPage({data,setPage}){
   return h("div",{style:{fontFamily:SANS}},
     h(CounterweightHero,{title:j.heroTitle,subtitle:j.heroSubtitle,eyebrow:"← Counterweight",onEyebrow:()=>setPage("counterweight"),cta:{label:"Sign up →",onClick:toForm}}),
     h(CwWhy,{label:j.label,heading:j.heading,paras:j.paras,box:j.focusBox,boxNote:j.focusBoxNote}),
-    h(CwNumberedList,{label:j.stepsLabel,intro:j.stepsIntro,items:j.steps,outro:j.stepsOutro}),
-
     // Collaborators
     j.showPartners&&j.partners.some(p=>p.logo||p.name)&&h("section",{style:{padding:"3.5rem 2.5rem",borderBottom:`1px solid ${RULE}`}},
       h("div",{style:{...tag,marginBottom:"1rem"}},j.partnersLabel),
@@ -2297,6 +2295,8 @@ function CounterweightJoinPage({data,setPage}){
         })
       )
     ),
+
+    h(CwNumberedList,{label:j.stepsLabel,intro:j.stepsIntro,items:j.steps,outro:j.stepsOutro}),
 
     // Roles
     h("section",{style:{padding:"4.5rem 2.5rem",background:WARM,borderBottom:`1px solid ${RULE}`}},
