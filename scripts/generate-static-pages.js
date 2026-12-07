@@ -219,7 +219,7 @@ async function main() {
       path: "counterweight",
       title: "Counterweight — The Public Innovation Institute",
       description:
-        "A PII initiative building the capacity of state and local government to keep checks on concentrated power working as AI enters government.",
+        "A PII initiative preparing state and local governments for AI-enabled catastrophic risk by pressure testing the policies they would rely on in a crisis.",
     },
     {
       path: "counterweight/biosecurity",
