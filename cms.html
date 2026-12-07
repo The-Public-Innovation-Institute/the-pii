@@ -1649,8 +1649,6 @@ function renderCounterweight(){
     <div class="card"><div class="section-sub">The work</div>
       ${cwField('Section label','join.label')}${cwField('Heading','join.heading',2)}${cwParas('Paragraphs','join.paras')}
       ${cwField('“Our focus” box','join.focusBox',2)}${cwField('“Our focus” note','join.focusBoxNote',3)}</div>
-    <div class="card"><div class="section-sub">How each simulation works</div>
-      ${cwField('Section label','join.stepsLabel')}${cwField('Intro','join.stepsIntro',2)}${cwItems('Steps','join.steps')}${cwField('Closing line (optional, shown under the list)','join.stepsOutro',2)}</div>
     <div class="card"><div class="section-sub">Collaborators</div>
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:1rem">
         <input id="cw-join-partners" type="checkbox" style="width:16px;height:16px;margin:0;flex:none;accent-color:#c8401e" ${cw.join.showPartners?'checked':''} onchange="cwSet('join.showPartners',this.checked);save()">
@@ -1674,6 +1672,8 @@ function renderCounterweight(){
       </div>`).join('')}
       <button class="btn-ghost" onclick="cwArrAdd('join.partners',{name:'',url:'',logo:''})">+ Add collaborator</button>
       <div style="font-size:11px;color:#7a7a72;margin-top:.5rem">Use a PNG or SVG with a transparent background so it sits on the page colour. To hide the section, untick the box above rather than removing every collaborator.</div></div></div>
+    <div class="card"><div class="section-sub">Our approach</div>
+      ${cwField('Section label','join.stepsLabel')}${cwField('Intro','join.stepsIntro',2)}${cwItems('Steps','join.steps')}${cwField('Closing line (optional, shown under the list)','join.stepsOutro',2)}</div>
     <div class="card"><div class="section-sub">Roles</div>
       ${cwField('Section label','join.rolesLabel')}${cwField('Heading','join.rolesHeading',2)}${cwField('Intro','join.rolesIntro',2)}
       ${cwItems('Roles','join.roles','Each role’s title also appears as a checkbox on the form. Renaming a role does not change sign-ups already received.')}</div>
