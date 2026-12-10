@@ -67,6 +67,16 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.thepii.org/research/post-1796832459771</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.thepii.org/publications/post-1796832459771</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.thepii.org/research/introducing-counterweight</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
