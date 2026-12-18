@@ -1818,6 +1818,70 @@ function CwArtBiosecurity(){
   );
 }
 
+// Focus area · Concentration of power: scattered points pulled toward one hub,
+// while a few connected points at the edge hold their own ground.
+function CwArtConcentration(){
+  const W=400,H=250,hx=262,hy=122,r=cwRand(31),pts=[];
+  for(let i=0;i<90;i++){
+    const x=30+r()*340,y=22+r()*206,d=Math.hypot(x-hx,y-hy);
+    if(d<26)continue;
+    const k=0.18+0.5*Math.exp(-(d*d)/(2*90*90));
+    pts.push([x+(hx-x)*k,y+(hy-y)*k]);
+  }
+  const checks=[[58,66],[92,178],[46,128],[132,104]];
+  const links=[[0,2],[2,1],[1,3],[3,0],[0,1]];
+  return h("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Many points drawn toward one large hub, while a small connected group at the edge stays independent",style:{display:"block",width:"100%",height:"auto",background:"#fff"}},
+    pts.map((p,i)=>h("line",{key:"l"+i,x1:p[0],y1:p[1],x2:hx,y2:hy,stroke:INK,strokeOpacity:0.12,strokeWidth:0.7})),
+    pts.map((p,i)=>h("circle",{key:"p"+i,cx:p[0],cy:p[1],r:1.7,fill:INK,fillOpacity:0.6})),
+    h("circle",{cx:hx,cy:hy,r:30,fill:"none",stroke:INK,strokeOpacity:0.18}),
+    h("circle",{cx:hx,cy:hy,r:16,fill:INK}),
+    links.map(([a,b],i)=>h("line",{key:"c"+i,x1:checks[a][0],y1:checks[a][1],x2:checks[b][0],y2:checks[b][1],stroke:ACCENT,strokeWidth:1.3})),
+    checks.map((c,i)=>h("circle",{key:"k"+i,cx:c[0],cy:c[1],r:4,fill:ACCENT}))
+  );
+}
+
+// Focus area · Dependencies: many jurisdictions wired to a few providers, one of
+// which has cut its lines.
+function CwArtDependencies(){
+  const W=400,H=250,prov=[[110,50],[200,50],[290,50]],r=cwRand(44),juris=[],lines=[];
+  for(let i=0;i<30;i++){
+    const x=30+i*(340/29),y=205+(r()-0.5)*10;juris.push([x,y]);
+    const u=r(),pi=u<0.5?1:(u<0.78?0:2);
+    lines.push({x,y,p:pi});
+  }
+  const cut=0;
+  return h("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"A row of jurisdictions connected to three providers above them, with the lines from one provider broken",style:{display:"block",width:"100%",height:"auto",background:INK}},
+    lines.map((l,i)=>{
+      const [px,py]=prov[l.p],d=`M${l.x.toFixed(1)},${l.y.toFixed(1)} C${l.x.toFixed(1)},${(l.y-80).toFixed(1)} ${px},${py+70} ${px},${py}`;
+      return l.p===cut
+        ?h("path",{key:i,d,fill:"none",stroke:ACCENT,strokeOpacity:0.9,strokeWidth:1.1,strokeDasharray:"3 5"})
+        :h("path",{key:i,d,fill:"none",stroke:PAPER,strokeOpacity:0.28,strokeWidth:0.9});
+    }),
+    juris.map((p,i)=>h("circle",{key:"j"+i,cx:p[0],cy:p[1],r:2.4,fill:lines[i].p===cut?ACCENT:PAPER,fillOpacity:lines[i].p===cut?1:0.75})),
+    prov.map((p,i)=>h("rect",{key:"p"+i,x:p[0]-9,y:p[1]-9,width:18,height:18,fill:i===cut?"none":PAPER,stroke:i===cut?ACCENT:"none",strokeWidth:1.5}))
+  );
+}
+
+// Focus area · Industrial policy: a grid of land parcels, a block of them
+// consolidated into one large site, tied to a power line.
+function CwArtIndustrial(){
+  const W=400,H=250,cols=16,rows=8,cw=19,ch=19,gap=3,x0=26,y0=40,r=cwRand(57),cells=[];
+  const site={c0:8,c1:13,r0:2,r1:6};
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+    if(i>=site.c0&&i<site.c1&&j>=site.r0&&j<site.r1)continue;
+    cells.push({x:x0+i*(cw+gap),y:y0+j*(ch+gap),o:0.08+r()*0.16});
+  }
+  const sx=x0+site.c0*(cw+gap),sy=y0+site.r0*(ch+gap),sw=(site.c1-site.c0)*(cw+gap)-gap,sh=(site.r1-site.r0)*(ch+gap)-gap;
+  const towers=[[sx+sw+18,18],[sx+sw+40,y0-14],[372,y0-6]];
+  return h("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"A grid of small parcels with a block of them merged into one large site connected to a power line",style:{display:"block",width:"100%",height:"auto",background:"#efe7dc"}},
+    cells.map((c,i)=>h("rect",{key:i,x:c.x,y:c.y,width:cw,height:ch,fill:INK,fillOpacity:c.o})),
+    h("rect",{x:sx,y:sy,width:sw,height:sh,fill:INK}),
+    h("rect",{x:sx-5,y:sy-5,width:sw+10,height:sh+10,fill:"none",stroke:ACCENT,strokeWidth:1.4}),
+    h("path",{d:`M${sx+sw/2},${sy-5} L${sx+sw/2},18 L${towers[0][0]},18 L${towers[1][0]},${towers[1][1]} L${towers[2][0]},${towers[2][1]}`,fill:"none",stroke:ACCENT,strokeWidth:1.6}),
+    towers.map((t,i)=>h("circle",{key:"t"+i,cx:t[0],cy:t[1],r:3,fill:ACCENT}))
+  );
+}
+
 // ── Counterweight content defaults ───────────────────────────────────────────
 // Counterweight and Biosecurity page copy is edited in the CMS (Counterweight
 // tab) and stored at data.counterweight. These defaults are what shows until
@@ -1994,7 +2058,10 @@ function CwNumberedList({label,intro,items,outro}){
 const CW_AUDIENCE_ART=[CwArtGovernment,CwArtResearchers,CwArtStudents];
 const CW_FOCUS_ART={"counterweight/biosecurity":CwArtBiosecurity};
 // Art by title, so a focus area keeps its art when it has no page of its own.
-const CW_FOCUS_ART_BY_TITLE={"Biosecurity":CwArtBiosecurity};
+const CW_FOCUS_ART_BY_TITLE={"Biosecurity":CwArtBiosecurity,"Concentration of power":CwArtConcentration,"Dependencies":CwArtDependencies,"Industrial policy":CwArtIndustrial};
+// Focus areas added later without art of their own get these, never the
+// audience illustrations used further down the page.
+const CW_FOCUS_ART_FALLBACK=[CwArtConcentration,CwArtDependencies,CwArtIndustrial,CwArtBiosecurity];
 
 function CounterweightPage({data,setPage}){
   const hero=(data.pageHeroes||{}).counterweight||{};
@@ -2013,7 +2080,7 @@ function CounterweightPage({data,setPage}){
       h("div",{className:"pii-g4",style:{gap:"1.5rem",alignItems:"stretch"}},
         cw.focusAreas.map((f,i)=>{
           const page=(f.page||"").trim();
-          const Art=CW_FOCUS_ART[page]||CW_FOCUS_ART_BY_TITLE[f.title]||CW_AUDIENCE_ART[i%CW_AUDIENCE_ART.length];
+          const Art=CW_FOCUS_ART[page]||CW_FOCUS_ART_BY_TITLE[(f.title||"").trim()]||CW_FOCUS_ART_FALLBACK[i%CW_FOCUS_ART_FALLBACK.length];
           const inner=[
             h("div",{key:"art",style:{overflow:"hidden",borderBottom:`1px solid ${RULE}`}},h(Art)),
             h("div",{key:"text",style:{padding:"1.5rem 1.5rem 1.75rem",flex:1}},
