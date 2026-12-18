@@ -1836,7 +1836,7 @@ const CW_DEFAULTS={
     focusBox:"AI-enabled catastrophic risk, and whether state and local governments can still act as a check when they depend on a few AI providers.",
     focusBoxNote:"We pressure test the policies, contracts and fallback arrangements that state and local governments would depend on in a crisis, and turn what we learn into briefs and playbooks they can use. Each jurisdiction receives its results privately, we publish only aggregated findings and methods, and we do not develop or publish information that could help someone cause harm.",
     focusAreasHeading:"Where the stakes for local institutions are already clear.",
-    focusAreasIntro:"Counterweight’s work is organized around focus areas, each one a domain where AI could push a crisis beyond what state and local governments are prepared to handle.",
+    focusAreasIntro:"Counterweight’s work is organized around focus areas, each one a domain where AI could weaken state and local governments’ capacity to protect residents and act as a check.",
     audiencesHeading:"People who rarely share a room, working on the same problem.",
     audiencesIntro:"We believe this problem needs all of them, and that each sees something the others miss.",
     audiences:[
@@ -2003,29 +2003,30 @@ function CounterweightPage({data,setPage}){
     h(CounterweightHero,{title:hero.title,subtitle:m.heroSubtitle}),
     h(CwWhy,{label:"Why Counterweight",heading:m.whyHeading,paras:m.whyParas,box:m.focusBox,boxNote:m.focusBoxNote}),
 
-    // Focus areas — a focus area with a page links to it; one without a page
-    // (page left empty in the CMS) shows as a plain card.
+    // Focus areas — cards side by side (4 across, 2 on tablets, 1 on phones).
+    // A focus area with a page links to it; one without a page (page left
+    // empty in the CMS) shows as a plain card.
     cw.focusAreas.length>0&&h("section",{style:{padding:"4.5rem 2.5rem",borderBottom:`1px solid ${RULE}`}},
       h("div",{style:{...tag,marginBottom:"1rem"}},"Focus areas"),
       h("h2",{style:{...cwH2,maxWidth:720}},m.focusAreasHeading),
       h("p",{style:{...cwP,maxWidth:680,marginBottom:"2.5rem"}},m.focusAreasIntro),
-      h("div",{style:{display:"grid",gap:"1.5rem"}},
+      h("div",{className:"pii-g4",style:{gap:"1.5rem",alignItems:"stretch"}},
         cw.focusAreas.map((f,i)=>{
           const page=(f.page||"").trim();
           const Art=CW_FOCUS_ART[page]||CW_FOCUS_ART_BY_TITLE[f.title]||CW_AUDIENCE_ART[i%CW_AUDIENCE_ART.length];
           const inner=[
-            h("div",{key:"art",style:{overflow:"hidden"}},h(Art)),
-            h("div",{key:"text",style:{padding:"1.75rem 2rem"}},
+            h("div",{key:"art",style:{overflow:"hidden",borderBottom:`1px solid ${RULE}`}},h(Art)),
+            h("div",{key:"text",style:{padding:"1.5rem 1.5rem 1.75rem",flex:1}},
               h("div",{style:{fontFamily:MONO,fontSize:11,color:ACCENT,marginBottom:"0.6rem"}},"Focus area"),
-              h("div",{style:{fontFamily:SERIF,fontSize:"1.6rem",fontWeight:700,color:INK,marginBottom:"0.7rem",lineHeight:1.25}},f.title),
-              h("div",{style:{fontSize:14,color:"#3a3a36",lineHeight:1.8,marginBottom:page?"1.2rem":0,maxWidth:560}},f.body),
+              h("div",{style:{fontFamily:SERIF,fontSize:"1.35rem",fontWeight:700,color:INK,marginBottom:"0.7rem",lineHeight:1.25}},f.title),
+              h("div",{style:{fontSize:14,color:"#3a3a36",lineHeight:1.75,marginBottom:page?"1.2rem":0}},f.body),
               page&&h("span",{style:{fontSize:12,letterSpacing:"0.08em",textTransform:"uppercase",fontWeight:500,color:INK,borderBottom:`1px solid ${ACCENT}`,paddingBottom:2}},"Explore the work →")
             )
           ];
-          const box={gap:0,alignItems:"center",color:"inherit",border:`1px solid ${RULE}`,background:"#fff"};
+          const box={display:"flex",flexDirection:"column",color:"inherit",border:`1px solid ${RULE}`,background:"#fff"};
           return page
-            ?h("a",{key:i,href:"/"+page,onClick:e=>{e.preventDefault();setPage(page);},className:"pii-g12",style:{...box,textDecoration:"none",cursor:"pointer"}},...inner)
-            :h("div",{key:i,className:"pii-g12",style:box},...inner);
+            ?h("a",{key:i,href:"/"+page,onClick:e=>{e.preventDefault();setPage(page);},style:{...box,textDecoration:"none",cursor:"pointer"}},...inner)
+            :h("div",{key:i,style:box},...inner);
         })
       )
     ),
