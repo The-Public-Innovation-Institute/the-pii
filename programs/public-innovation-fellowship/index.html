@@ -2091,6 +2091,27 @@ const CW_FOCUS_ART_BY_TITLE={"Cybersecurity":CwArtCyber,"Biosecurity":CwArtBiose
 // audience illustrations used further down the page.
 const CW_FOCUS_ART_FALLBACK=[CwArtCyber,CwArtConcentration,CwArtDependencies,CwArtIndustrial,CwArtBiosecurity];
 
+// Partners and collaborators — logos (or names) linking out. Used on the main
+// Counterweight page and the join page; both read the join page's list in the CMS.
+function CwPartners({label,intro,partners}){
+  const list=(partners||[]).filter(p=>p.logo||p.name);
+  if(!list.length)return null;
+  return h("section",{style:{padding:"3.5rem 2.5rem",borderBottom:`1px solid ${RULE}`}},
+    h("div",{style:{...tag,marginBottom:"1rem"}},label),
+    intro&&h("p",{style:{...cwP,maxWidth:680,marginBottom:"1.75rem"}},intro),
+    h("div",{style:{display:"flex",flexWrap:"wrap",alignItems:"center",gap:"2rem 3.5rem",marginTop:intro?0:"1.25rem"}},
+      list.map((p,i)=>{
+        const inner=p.logo
+          ?h("img",{src:p.logo,alt:p.name||"Collaborator logo",loading:"lazy",style:{display:"block",height:"clamp(84px,10vw,128px)",width:"auto",maxWidth:"100%",objectFit:"contain"}})
+          :h("span",{style:{fontFamily:SERIF,fontSize:"1.3rem",fontWeight:700,color:INK}},p.name);
+        return p.url
+          ?h("a",{key:i,href:p.url,target:"_blank",rel:"noopener noreferrer","aria-label":p.name||undefined,style:{display:"block",maxWidth:"100%"}},inner)
+          :h("div",{key:i,style:{maxWidth:"100%"}},inner);
+      })
+    )
+  );
+}
+
 function CounterweightPage({data,setPage}){
   const hero=(data.pageHeroes||{}).counterweight||{};
   const cw=cwContent(data),m=cw.main;
@@ -2145,6 +2166,9 @@ function CounterweightPage({data,setPage}){
     ),
 
     h(CwNumberedList,{label:"What we’re building",intro:m.buildingIntro,items:m.activities,outro:m.buildingOutro}),
+
+    // Partners and collaborators — same list as the join page
+    h(CwPartners,{label:m.partnersLabel||"Partners and collaborators",intro:m.partnersIntro,partners:cw.join.partners}),
 
     // Get involved
     h("section",{style:{padding:"4.5rem 2.5rem",borderBottom:`1px solid ${RULE}`}},
@@ -2388,20 +2412,7 @@ function CounterweightJoinPage({data,setPage}){
     h(CounterweightHero,{title:j.heroTitle,subtitle:j.heroSubtitle,eyebrow:"← Counterweight",onEyebrow:()=>setPage("counterweight"),cta:{label:"Sign up →",onClick:toForm}}),
     h(CwWhy,{label:j.label,heading:j.heading,paras:j.paras,box:j.focusBox,boxNote:j.focusBoxNote}),
     // Collaborators
-    j.showPartners&&j.partners.some(p=>p.logo||p.name)&&h("section",{style:{padding:"3.5rem 2.5rem",borderBottom:`1px solid ${RULE}`}},
-      h("div",{style:{...tag,marginBottom:"1rem"}},j.partnersLabel),
-      j.partnersIntro&&h("p",{style:{...cwP,maxWidth:680,marginBottom:"1.75rem"}},j.partnersIntro),
-      h("div",{style:{display:"flex",flexWrap:"wrap",alignItems:"center",gap:"2rem 3.5rem",marginTop:j.partnersIntro?0:"1.25rem"}},
-        j.partners.filter(p=>p.logo||p.name).map((p,i)=>{
-          const inner=p.logo
-            ?h("img",{src:p.logo,alt:p.name||"Collaborator logo",loading:"lazy",style:{display:"block",height:"clamp(84px,10vw,128px)",width:"auto",maxWidth:"100%",objectFit:"contain"}})
-            :h("span",{style:{fontFamily:SERIF,fontSize:"1.3rem",fontWeight:700,color:INK}},p.name);
-          return p.url
-            ?h("a",{key:i,href:p.url,target:"_blank",rel:"noopener noreferrer","aria-label":p.name||undefined,style:{display:"block",maxWidth:"100%"}},inner)
-            :h("div",{key:i,style:{maxWidth:"100%"}},inner);
-        })
-      )
-    ),
+    j.showPartners&&h(CwPartners,{label:j.partnersLabel,intro:j.partnersIntro,partners:j.partners}),
 
     h(CwNumberedList,{label:j.stepsLabel,intro:j.stepsIntro,items:j.steps,outro:j.stepsOutro}),
 
