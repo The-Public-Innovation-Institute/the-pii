@@ -139,8 +139,8 @@ img,video{max-width:100%}
 @media (prefers-reduced-motion:reduce){.pii-arc,.pii-pulse{animation:none}}
 /* Counterweight: People link (beneath the collaborator logos) and People list */
 @keyframes cwArrow{0%,55%,100%{transform:translateY(0)}15%{transform:translateY(3px)}28%{transform:translateY(-2px)}42%{transform:translateY(2px)}}
-.cw-people-link{display:inline-flex;align-items:center;gap:.5rem;margin-top:3.5rem;color:#0e0e0c;text-decoration:none}
-.cw-people-link .cw-arrow{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border:1px solid #c8401e;border-radius:50%;color:#c8401e;transition:background .2s,color .2s}
+.cw-people-link{display:inline-flex;align-items:center;gap:.6rem;margin-top:3.25rem;color:#0e0e0c;text-decoration:none}
+.cw-people-link .cw-arrow{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid #c8401e;border-radius:50%;color:#c8401e;transition:background .2s,color .2s}
 .cw-people-link .cw-arrow svg{animation:cwArrow 1.8s ease-in-out infinite}
 .cw-people-link:hover .cw-arrow{background:#c8401e;color:#fff}
 .cw-people{display:grid;grid-template-columns:1fr 1fr;column-gap:3rem}
@@ -2142,9 +2142,9 @@ function cwGoToPeople(e){
 }
 function CwPeopleLink({label}){
   return h("a",{href:"#people",className:"cw-people-link",onClick:cwGoToPeople},
-    h("span",{style:{fontFamily:SERIF,fontSize:"0.95rem",fontWeight:700}},label),
+    h("span",{style:{fontFamily:SERIF,fontSize:"1.15rem",fontWeight:700}},label),
     h("span",{className:"cw-arrow","aria-hidden":true},
-      h("svg",{width:11,height:11,viewBox:"0 0 16 16",fill:"none",stroke:"currentColor",strokeWidth:1.6,strokeLinecap:"round",strokeLinejoin:"round"},
+      h("svg",{width:13,height:13,viewBox:"0 0 16 16",fill:"none",stroke:"currentColor",strokeWidth:1.6,strokeLinecap:"round",strokeLinejoin:"round"},
         h("path",{d:"M8 2v12M3 9l5 5 5-5"})))
   );
 }
