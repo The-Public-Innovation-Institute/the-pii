@@ -1338,6 +1338,12 @@ const CW_DEFAULTS={
       {title:"A shared library",body:"A home for the aggregated findings, methods, briefs and playbooks the initiative produces, so others can build on them, while results for individual jurisdictions stay with them."}
     ],
     buildingOutro:"",
+    peopleLabel:"People",
+    peopleHeading:"The people working on Counterweight.",
+    peopleIntro:"",
+    people:[
+      {name:"Khahlil A. Louisy",affiliations:"MIT, Harvard University, The Public Innovation Institute"}
+    ],
     involvedHeading:"Help shape this work from the start.",
     involvedBody:"We are looking for government teams, researchers and practitioners who want to be part of Counterweight as it takes shape. If that’s you, we’d like to hear from you."
   },
@@ -1493,6 +1499,20 @@ function cwItems(label,path,note){
     <button class="btn-ghost" onclick="cwArrAdd('${path}',{title:'',body:''})">+ Add item</button></div>`;
 }
 
+function cwPeopleEditor(){
+  const P='main.people';
+  return `<div class="field"><label>People</label>
+    ${cwGet(P).map((p,i)=>`<div style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;border:1px solid rgba(14,14,12,0.12);padding:.75rem;margin-bottom:.6rem;background:#faf8f5">
+      <input type="text" style="flex:1 1 180px;width:auto" value="${esc(p.name||'')}" placeholder="Name" aria-label="Name" onchange="cwGet('${P}')[${i}].name=this.value.trim()">
+      <input type="text" style="flex:2 1 280px;width:auto" value="${esc(p.affiliations||'')}" placeholder="Affiliations, separated by commas" aria-label="Affiliations" onchange="cwGet('${P}')[${i}].affiliations=this.value.trim()">
+      <button class="btn-ghost" style="padding:3px 8px" onclick="cwArrMove('${P}',${i},-1)" title="Move up">↑</button>
+      <button class="btn-ghost" style="padding:3px 8px" onclick="cwArrMove('${P}',${i},1)" title="Move down">↓</button>
+      <button class="btn-danger" style="padding:3px 8px" onclick="cwArrRemove('${P}',${i})" title="Remove">&times;</button>
+    </div>`).join('')}
+    <button class="btn-ghost" onclick="cwArrAdd('${P}',{name:'',affiliations:''})">+ Add person</button>
+    <div style="font-size:11px;color:#7a7a72;margin-top:.5rem">People appear in this order. Entries without a name are not shown. Click Save Changes to publish. Keep at least one person: an empty list goes back to the original entry.</div></div>`;
+}
+
 function cwLines(label,path,note){
   const arr=cwGet(path);
   return `<div class="field"><label>${label}</label>${note?`<div style="font-size:11px;color:#7a7a72;margin-bottom:.5rem">${note}</div>`:''}
@@ -1644,6 +1664,9 @@ function renderCounterweight(){
       ${cwItems('Audiences','main.audiences','The three illustrations repeat in order if you add more than three.')}</div>
     <div class="card"><div class="section-sub">What we’re building</div>
       ${cwField('Intro','main.buildingIntro',2)}${cwItems('Activities','main.activities')}${cwField('Closing line (optional, shown under the list)','main.buildingOutro',2)}</div>
+    <div class="card"><div class="section-sub">People</div>
+      ${cwField('Section label (also the text beside the arrow under the logos)','main.peopleLabel')}${cwField('Heading','main.peopleHeading',2)}${cwField('Intro (optional)','main.peopleIntro',2)}
+      ${cwPeopleEditor()}</div>
     <div class="card"><div class="section-sub">Get involved</div>
       ${cwField('Heading','main.involvedHeading')}${cwField('Body','main.involvedBody',3)}</div>
     <button class="btn" onclick="save()">Save Changes</button>`;
