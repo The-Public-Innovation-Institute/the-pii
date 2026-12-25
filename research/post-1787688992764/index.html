@@ -137,6 +137,15 @@ img,video{max-width:100%}
 .pii-map-label{transition:background .15s,color .15s,border-color .15s}
 .pii-map-scroll{width:100%}
 @media (prefers-reduced-motion:reduce){.pii-arc,.pii-pulse{animation:none}}
+/* Counterweight: People link (beneath the collaborator logos) and People list */
+@keyframes cwArrow{0%,55%,100%{transform:translateY(0)}15%{transform:translateY(6px)}28%{transform:translateY(-3px)}42%{transform:translateY(4px)}}
+.cw-people-link{display:inline-flex;align-items:center;gap:.8rem;margin-top:2.25rem;color:#0e0e0c;text-decoration:none}
+.cw-people-link .cw-arrow{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid #c8401e;border-radius:50%;color:#c8401e;transition:background .2s,color .2s}
+.cw-people-link .cw-arrow svg{animation:cwArrow 1.8s ease-in-out infinite}
+.cw-people-link:hover .cw-arrow{background:#c8401e;color:#fff}
+.cw-person{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:.35rem 2rem;align-items:baseline;padding:1.3rem 0}
+@media (max-width:640px){.cw-person{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.cw-people-link .cw-arrow svg{animation:none}}
 @media (max-width:760px){
   .pii-pp-pad{padding-left:1.25rem!important;padding-right:1.25rem!important}
   .pii-map-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -1945,6 +1954,12 @@ const CW_DEFAULTS={
       {title:"A shared library",body:"A home for the aggregated findings, methods, briefs and playbooks the initiative produces, so others can build on them, while results for individual jurisdictions stay with them."}
     ],
     buildingOutro:"",
+    peopleLabel:"People",
+    peopleHeading:"The people working on Counterweight.",
+    peopleIntro:"",
+    people:[
+      {name:"Khahlil A. Louisy",affiliations:"MIT, Harvard University, The Public Innovation Institute"}
+    ],
     involvedHeading:"Help shape this work from the start.",
     involvedBody:"We are looking for government teams, researchers and practitioners who want to be part of Counterweight as it takes shape. If that’s you, we’d like to hear from you."
   },
@@ -2094,7 +2109,7 @@ const CW_FOCUS_ART_FALLBACK=[CwArtCyber,CwArtConcentration,CwArtDependencies,CwA
 
 // Partners and collaborators — logos (or names) linking out. Used on the main
 // Counterweight page and the join page; both read the join page's list in the CMS.
-function CwPartners({label,intro,partners}){
+function CwPartners({label,intro,partners,footer}){
   const list=(partners||[]).filter(p=>p.logo||p.name);
   if(!list.length)return null;
   return h("section",{style:{padding:"3.5rem 2.5rem",borderBottom:`1px solid ${RULE}`}},
@@ -2109,19 +2124,53 @@ function CwPartners({label,intro,partners}){
           ?h("a",{key:i,href:p.url,target:"_blank",rel:"noopener noreferrer","aria-label":p.name||undefined,style:{display:"block",maxWidth:"100%"}},inner)
           :h("div",{key:i,style:{maxWidth:"100%"}},inner);
       })
+    ),
+    footer
+  );
+}
+
+// People — names and affiliations, edited in the CMS (Counterweight page tab).
+const cwPeopleList=m=>(m.people||[]).filter(p=>p&&(p.name||"").trim());
+function cwGoToPeople(e){
+  e.preventDefault();
+  const el=document.getElementById("people");
+  if(!el)return;
+  const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+  el.focus({preventScroll:true});
+}
+function CwPeopleLink({label}){
+  return h("a",{href:"#people",className:"cw-people-link",onClick:cwGoToPeople},
+    h("span",{style:{fontFamily:SERIF,fontSize:"1.35rem",fontWeight:700}},label),
+    h("span",{className:"cw-arrow","aria-hidden":true},
+      h("svg",{width:16,height:16,viewBox:"0 0 16 16",fill:"none",stroke:"currentColor",strokeWidth:1.6,strokeLinecap:"round",strokeLinejoin:"round"},
+        h("path",{d:"M8 2v12M3 9l5 5 5-5"})))
+  );
+}
+function CwPeople({label,heading,intro,people}){
+  if(!people.length)return null;
+  return h("section",{id:"people",tabIndex:-1,"aria-label":label,style:{padding:"4.5rem 2.5rem",borderBottom:`1px solid ${RULE}`,scrollMarginTop:60,outline:"none"}},
+    h("div",{style:{...tag,marginBottom:"1rem"}},label),
+    h("h2",{style:{...cwH2,maxWidth:720}},heading),
+    intro&&h("p",{style:{...cwP,maxWidth:680,marginBottom:"2rem"}},intro),
+    h("ul",{style:{listStyle:"none",margin:0,padding:0,borderTop:`1px solid ${INK}`}},
+      people.map((p,i)=>h("li",{key:i,className:"cw-person",style:{borderBottom:`1px solid ${RULE}`}},
+        h("div",{style:{fontFamily:SERIF,fontSize:"1.2rem",fontWeight:700,color:INK,lineHeight:1.3}},p.name),
+        h("div",{style:{fontSize:14,color:"#3a3a36",lineHeight:1.7}},p.affiliations||"")
+      ))
     )
   );
 }
 
 function CounterweightPage({data,setPage}){
   const hero=(data.pageHeroes||{}).counterweight||{};
-  const cw=cwContent(data),m=cw.main;
+  const cw=cwContent(data),m=cw.main,people=cwPeopleList(m);
   return h("div",{style:{fontFamily:SANS}},
     h(CounterweightHero,{title:hero.title,subtitle:m.heroSubtitle}),
     h(CwWhy,{label:"Why Counterweight",heading:m.whyHeading,paras:m.whyParas,box:m.focusBox,boxNote:m.focusBoxNote}),
 
     // Partners and collaborators — same list as the join page
-    h(CwPartners,{label:m.partnersLabel||"Partners and collaborators",intro:m.partnersIntro,partners:cw.join.partners}),
+    h(CwPartners,{label:m.partnersLabel||"Partners and collaborators",intro:m.partnersIntro,partners:cw.join.partners,footer:people.length>0&&h(CwPeopleLink,{label:m.peopleLabel})}),
 
     // Focus areas — cards side by side (up to 4 across; 5 split 3 + 2; 2 on tablets, 1 on phones).
     // A focus area with a page links to it; one without a page (page left
@@ -2170,6 +2219,9 @@ function CounterweightPage({data,setPage}){
     ),
 
     h(CwNumberedList,{label:"What we’re building",intro:m.buildingIntro,items:m.activities,outro:m.buildingOutro}),
+
+    // People — the arrow beneath the collaborator logos scrolls here
+    h(CwPeople,{label:m.peopleLabel,heading:m.peopleHeading,intro:m.peopleIntro,people}),
 
     // Get involved
     h("section",{style:{padding:"4.5rem 2.5rem",borderBottom:`1px solid ${RULE}`}},
