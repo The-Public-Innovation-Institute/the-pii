@@ -2120,6 +2120,9 @@ function CounterweightPage({data,setPage}){
     h(CounterweightHero,{title:hero.title,subtitle:m.heroSubtitle}),
     h(CwWhy,{label:"Why Counterweight",heading:m.whyHeading,paras:m.whyParas,box:m.focusBox,boxNote:m.focusBoxNote}),
 
+    // Partners and collaborators — same list as the join page
+    h(CwPartners,{label:m.partnersLabel||"Partners and collaborators",intro:m.partnersIntro,partners:cw.join.partners}),
+
     // Focus areas — cards side by side (up to 4 across; 5 split 3 + 2; 2 on tablets, 1 on phones).
     // A focus area with a page links to it; one without a page (page left
     // empty in the CMS) shows as a plain card.
@@ -2167,9 +2170,6 @@ function CounterweightPage({data,setPage}){
     ),
 
     h(CwNumberedList,{label:"What we’re building",intro:m.buildingIntro,items:m.activities,outro:m.buildingOutro}),
-
-    // Partners and collaborators — same list as the join page
-    h(CwPartners,{label:m.partnersLabel||"Partners and collaborators",intro:m.partnersIntro,partners:cw.join.partners}),
 
     // Get involved
     h("section",{style:{padding:"4.5rem 2.5rem",borderBottom:`1px solid ${RULE}`}},
